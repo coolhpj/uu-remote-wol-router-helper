@@ -37,10 +37,12 @@ if ! command -v curl >/dev/null 2>&1 && ! command -v wget >/dev/null 2>&1; then
     missing="$missing curl-or-wget"
 fi
 
-if [ "$channel" = "openwrt-mipsel" ]; then
-    command -v tr >/dev/null 2>&1 || missing="$missing tr"
-    uu_elf_have_hex_reader || missing="$missing od-or-hexdump"
-fi
+case "$channel" in
+    openwrt-mipsel|openwrt-arm)
+        command -v tr >/dev/null 2>&1 || missing="$missing tr"
+        uu_elf_have_hex_reader || missing="$missing od-or-hexdump"
+        ;;
+esac
 
 if [ -n "$missing" ]; then
     echo "preflight: fail"

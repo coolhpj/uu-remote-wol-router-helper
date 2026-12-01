@@ -95,6 +95,13 @@ if [ "$expected_channel" = "openwrt-mipsel" ]; then
     }
 fi
 
+if [ "$expected_channel" = "openwrt-arm" ]; then
+    uu_check_stage_armv7_elf "$STAGE_DIR" || {
+        echo "ARM staged files failed ELF format/EABI verification." >&2
+        exit 4
+    }
+fi
+
 have_cmd() {
     name="$1"
     command -v "$name" >/dev/null 2>&1 && return 0

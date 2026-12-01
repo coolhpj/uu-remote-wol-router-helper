@@ -10,8 +10,10 @@ ok() { printf 'ok - %s\n' "$*"; }
 [ "$(uu_wizard_mode unknown unknown)" = collect ] || fail "unknown hardware collect-only"
 [ "$(uu_wizard_mode openwrt mipsel_24kc)" = experimental ] || fail "MIPS experimental route"
 [ "$(uu_wizard_mode openwrt x86_64)" = candidate ] || fail "generic x86_64 candidate"
+[ "$(uu_wizard_mode openwrt armv7l)" = candidate ] || fail "generic ARMv7l candidate"
 [ "$(uu_wizard_mode xiaoqiang aarch64)" = migration ] || fail "XiaoQiang legacy migration route"
 [ "$(uu_wizard_mode openwrt mips)" = collect ] || fail "unsupported big/generic MIPS blocked"
+[ "$(uu_wizard_mode openwrt armv6l)" = collect ] || fail "unsupported non-ARMv7 ARM blocked"
 ok "platform routing classifies models without accepting unsupported MIPS"
 
 for mode in official experimental collect; do

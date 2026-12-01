@@ -33,7 +33,7 @@ uu_package_check() {
         detected_arch=$(uname -m 2>/dev/null || printf unknown)
     fi
     case "$pkg_arch:$detected_arch" in
-        x86_64:x86_64|aarch64:aarch64|aarch64:arm64|mipsel_24kc:mipsel_24kc) ;;
+        x86_64:x86_64|aarch64:aarch64|aarch64:arm64|mipsel_24kc:mipsel_24kc|armv7l:armv7l|armv7l:armv7) ;;
         *) printf 'Package architecture %s does not match router %s; stop.\n' "$pkg_arch" "$detected_arch" >&2; return 67 ;;
     esac
 

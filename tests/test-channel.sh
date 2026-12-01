@@ -22,21 +22,27 @@ assert_eq openwrt-aarch64 "$(uu_openwrt_channel_for_arch arm64)" "map arm64 alia
 assert_eq openwrt-x86_64 "$(uu_openwrt_channel_for_arch x86_64)" "map x86_64 OpenWrt channel"
 assert_eq openwrt-x86_64 "$(uu_openwrt_channel_for_arch amd64)" "map amd64 alias"
 assert_eq openwrt-mipsel "$(uu_openwrt_channel_for_arch mipsel_24kc)" "map verified MIPS little-endian package architecture"
+assert_eq openwrt-arm "$(uu_openwrt_channel_for_arch armv7l)" "map ARMv7l OpenWrt channel"
+assert_eq openwrt-arm "$(uu_openwrt_channel_for_arch armv7)" "map armv7 alias"
 assert_eq openwrt-mipsel "$(uu_resolve_channel openwrt mipsel_24kc)" "resolve Generic OpenWrt MIPS little-endian channel"
+assert_eq openwrt-arm "$(uu_resolve_channel openwrt armv7l)" "resolve Generic OpenWrt ARMv7l channel"
 assert_eq openwrt-x86_64 "$(uu_resolve_channel openwrt x86_64)" "resolve Generic OpenWrt channel"
 assert_eq openwrt-aarch64 "$(uu_resolve_channel xiaoqiang aarch64)" "resolve XiaoQiang channel"
 
-for unsupported in mips mipsel mipseb mipsel_24kec mips_24kc mips64; do
+for unsupported in mips mipsel mipseb mipsel_24kec mips_24kc mips64 arm armv6l armv5tel armel armhf armv8l; do
     if uu_openwrt_channel_for_arch "$unsupported" >/dev/null 2>&1; then
         fail "architecture $unsupported must fail closed"
     fi
 done
-printf 'ok - generic/other MIPS architectures fail closed\n'
+printf 'ok - generic/other MIPS and non-ARMv7 ARM architectures fail closed\n'
 
 if UU_ARCH_OVERRIDE=mipsel_24kc uu_openwrt_detect_arch >/dev/null 2>&1; then
     fail "MIPS architecture override must fail closed"
 fi
 printf 'ok - MIPS environment override cannot bypass metadata validation\n'
+
+assert_eq armv7l "$(UU_TEST_MODE=1 UU_ARCH_OVERRIDE=armv7l uu_openwrt_detect_arch)" "ARMv7l test-mode override is accepted"
+printf 'ok - ARMv7l override is available to isolated fixture tests\n'
 
 # Emulate the exact Lenovo Y1 OpenWrt report without requiring real hardware.
 FIXTURE=$(mktemp -d /tmp/uu-wol-helper-mips-test.XXXXXX) || exit 1
@@ -75,6 +81,16 @@ if PATH="$FIXTURE/bin:$PATH" UU_OPENWRT_RELEASE_FILE="$FIXTURE/bad_release" uu_o
     fail "MIPS big-endian release must fail closed"
 fi
 printf 'ok - big-endian MIPS release fails closed\n'
+
+# Emulate an ARMv7 OpenWrt host without requiring real hardware.
+mkdir -p "$FIXTURE/arm-bin"
+cat > "$FIXTURE/arm-bin/uname" <<'EOF'
+#!/bin/sh
+printf 'armv7l\n'
+EOF
+chmod +x "$FIXTURE/arm-bin/uname"
+assert_eq armv7l "$(PATH="$FIXTURE/arm-bin:$PATH" UU_OPENWRT_RELEASE_FILE="$FIXTURE/openwrt_release" uu_openwrt_detect_arch)" "ARMv7l kernel architecture is detected"
+printf 'ok - ARMv7l OpenWrt detection maps to the openwrt-arm channel\n'
 
 uu_resolve_channel asuswrt aarch64 >/dev/null 2>&1
 asus_rc=$?

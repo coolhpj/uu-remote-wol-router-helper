@@ -61,6 +61,37 @@ uu_check_mipsel_24kc_elf() {
     esac
 }
 
+uu_check_armv7_elf() {
+    uu_elf_candidate="$1"
+    [ -f "$uu_elf_candidate" ] && [ -r "$uu_elf_candidate" ] || return 1
+    [ "$(uu_elf_hex "$uu_elf_candidate" 0 4)" = "7f454c46" ] || return 1
+    # EI_CLASS=1 (ELF32), EI_DATA=1 (little-endian).
+    [ "$(uu_elf_hex "$uu_elf_candidate" 4 2)" = "0101" ] || return 1
+    # e_machine=40 (EM_ARM), stored little-endian.
+    [ "$(uu_elf_hex "$uu_elf_candidate" 18 2)" = "2800" ] || return 1
+    # e_flags byte 3 holds EF_ARM_EABI_VER5 (0x05000000). The remaining flag
+    # bits (soft/hard float, etc.) may vary by build.
+    case "$(uu_elf_hex "$uu_elf_candidate" 36 4)" in
+        ??????05) return 0 ;;
+        *) return 1 ;;
+    esac
+}
+
+uu_check_stage_armv7_elf() {
+    uu_elf_stage_dir="$1"
+    if ! uu_elf_have_hex_reader; then
+        echo "ARM ELF inspector unavailable: install neither package nor runtime; need od or hexdump." >&2
+        return 2
+    fi
+    for uu_elf_member in uuplugin xuplugin-guardian xtables-nft-multi; do
+        if ! uu_check_armv7_elf "$uu_elf_stage_dir/files/$uu_elf_member"; then
+            printf 'ARM ELF format/EABI mismatch: %s\n' "$uu_elf_member" >&2
+            return 1
+        fi
+    done
+    return 0
+}
+
 uu_check_stage_mipsel_elf() {
     uu_elf_stage_dir="$1"
     if ! uu_elf_have_hex_reader; then

@@ -13,6 +13,7 @@ ROOT = Path(__file__).resolve().parent.parent
 ARCHIVES = {
     "openwrt-x86_64": ("openwrt", "x86_64", "any", "iStoreOS x86_64 reference sample verified; other routers require validation."),
     "openwrt-aarch64": ("openwrt", "aarch64", "any", "Candidate only; real device compatibility is not automatic."),
+    "openwrt-armv7l": ("openwrt", "armv7l", "any", "China Mobile RAX3000QY armv7l sample verified; other routers require validation."),
     "openwrt-mipsel-y1-beta": ("openwrt", "mipsel_24kc", "lenovo-y1", "Experimental Lenovo Y1 / Newifi Mini R6830 only; no generic MIPS installer."),
     "xiaoqiang-aarch64": ("xiaoqiang", "aarch64", "any", "XiaoQiang/Redmi reference tested; new models require validation."),
     "asuswrt": ("asuswrt", "any", "any", "Official ASUS / NetEase integration preferred; diagnostics only, no replacement installer."),

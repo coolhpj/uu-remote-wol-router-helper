@@ -1,2 +1,20 @@
+# Shell and text sources must stay LF so they run on OpenWrt/BusyBox and Linux.
+* text=auto
+*.sh text eol=lf
+*.init text eol=lf
+*.py text eol=lf
+*.md text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.awk text eol=lf
+*.exp text eol=lf
+*.tsv text eol=lf
+.gitignore text eol=lf
+.gitattributes text eol=lf
+LICENSE text eol=lf
+lib/package-profile text eol=lf
+platforms/xiaoqiang/runtime/xnetease-uu text eol=lf
+
+# Windows-only launchers keep CRLF.
 *.cmd text eol=crlf
 *.ps1 text eol=crlf

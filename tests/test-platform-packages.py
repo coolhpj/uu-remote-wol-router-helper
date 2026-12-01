@@ -81,7 +81,7 @@ def check() -> None:
         wrong_arch = run(["sh", "-c", shell], cwd=unpack)
         assert wrong_arch.returncode == 67, wrong_arch.stderr
 
-    print("PASS: 5 reproducible, platform-scoped source ZIPs; guards and exclusions verified")
+    print(f"PASS: {len(ARCHIVES)} reproducible, platform-scoped source ZIPs; guards and exclusions verified")
 
 
 if __name__ == "__main__":

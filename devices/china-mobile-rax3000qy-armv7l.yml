@@ -1,0 +1,39 @@
+vendor: China Mobile / 中国移动
+model: RAX3000QY
+device_id: china-mobile-rax3000qy-armv7l
+
+platform: openwrt
+firmware_family: ImmortalWrt / OpenWrt
+firmware_sample: ImmortalWrt 21.02-SNAPSHOT r20123-e1ea5628d4
+architecture: armv7l
+target: ipq50xx/arm
+uu_channel: openwrt-arm
+
+status: verified
+
+verified:
+  platform_detect: true
+  platform_preflight: true
+  channel_auto_select: true
+  uu_api: true
+  package_md5: true
+  package_structure: true
+  arm_elf_check: true
+  temporary_staging: true
+  runtime_smoke_test: true
+  persistent_install: true
+  reboot: true
+  uu_cloud: true
+  uu_app_bind: true
+  auxiliary_device_detect: true
+  remote_wol: true
+
+sample_date: 2026-12-01
+sample_uu_version: v14.14.4
+
+notes:
+  - "User-reported full-chain success on China Mobile RAX3000QY running ImmortalWrt 21.02 (ipq50xx/arm, armv7l)."
+  - "Observed on the router: preflight pass with architecture=armv7l / channel=openwrt-arm; official openwrt-arm v14.14.4 API, MD5, archive and ARM ELF checks passed; temporary runtime reached uuplugin + guardian + :16000 in about 2 seconds; persistent install and post-install health passed."
+  - "Firewall backend on this sample is iptables; monitor is informational only for the Generic OpenWrt adapter."
+  - "Reboot recovery, phone binding persistence and mobile-data remote wake are recorded from the user's test report."
+  - "Do not extend this result to other armv7l or ipq50xx routers without per-device verification."

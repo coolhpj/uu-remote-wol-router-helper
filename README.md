@@ -13,12 +13,13 @@
 
 ## 路由器版
 
-[下载五平台测试包 v0.1.0-beta.2](https://github.com/coolhpj/uu-remote-wol-router-helper/releases/tag/v0.1.0-beta.2) · [查看已测试的设备](docs/COMPATIBILITY.md) · [OpenWrt / iStoreOS 教程](docs/OPENWRT.md)
+[下载路由器测试包 v0.1.0-beta.2](https://github.com/coolhpj/uu-remote-wol-router-helper/releases/tag/v0.1.0-beta.2) · [查看已测试的设备](docs/COMPATIBILITY.md) · [OpenWrt / iStoreOS 教程](docs/OPENWRT.md)
 
 | 安装包 | 适合设备 | 当前情况 |
 | --- | --- | --- |
 | `uu-helper-openwrt-x86_64.zip` | OpenWrt / iStoreOS x86_64 | 已验证一个 iStoreOS 实机样本 |
 | `uu-helper-openwrt-aarch64.zip` | OpenWrt ARM64 | 仍需逐型号测试 |
+| `uu-helper-openwrt-armv7l.zip` | OpenWrt ARMv7（32 位，`armv7l`） | 已有中国移动 RAX3000QY 实机样本；其它型号仍需测试 |
 | `uu-helper-openwrt-mipsel-y1-beta.zip` | Lenovo Y1 / Newifi mini | 实验版；重启后旧绑定可能失效 |
 | `uu-helper-xiaoqiang-aarch64.zip` | 小米 / 红米固件 | 参考实测设备 Redmi AX6000 |
 | `uu-helper-asuswrt.zip` | 华硕 / 梅林 | 优先使用官方集成，本项目只提供检查辅助 |
@@ -81,6 +82,7 @@ curl -fsSLo uu-docker-start.sh https://raw.githubusercontent.com/coolhpj/uu-remo
 | Redmi AX6000 | 已通过 | 真实手机移动数据唤醒 |
 | ASUS RT-AX86U | 已通过 | 官方 / 梅林参考方案，本项目不覆盖官方集成 |
 | iStoreOS x86_64 样本 | 已通过 | 安装、重启、唤醒和回滚已验证 |
+| 中国移动 RAX3000QY | 已通过 | armv7l / ImmortalWrt；用户报告安装、重启、绑定和移动数据唤醒通过 |
 | Lenovo Y1 | 仅临时运行通过 | 重启后绑定未保持，不适合无人值守 |
 | 其他型号 | 待测试 | 相同 CPU 架构不代表自动支持 |
 

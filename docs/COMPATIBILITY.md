@@ -19,6 +19,7 @@
 | Redmi | AX6000 | RB06 | XiaoQiang / OpenWrt-derived | MT7986 / AArch64 | `openwrt-aarch64` | Required for manual adaptation | ✅ | ✅ | ✅ | ✅ | **Verified** |
 | ASUS | RT-AX86U | RT-AX86U | ASUSWRT / Merlin-KoolShare | AArch64 | `static-asuswrt` | Not required for official UI; required for advanced adaptation/diagnostics | ✅ | ✅ | ✅ | ✅ | **Verified** |
 | iStoreOS | x86_64 VM sample | generic-openwrt-x86_64 | OpenWrt / iStoreOS 24.10.7 | x86_64 / x86/64 | `openwrt-x86_64` | Available | ✅* | ✅* | ✅ | ✅* | **Verified (this sample)**: install + reboot + mobile-data WOL + rollback + post-rollback reboot verified |
+| China Mobile | RAX3000QY | china-mobile-rax3000qy-armv7l | ImmortalWrt / OpenWrt | IPQ50xx / armv7l | `openwrt-arm` | Available (root) | ✅ | ✅ | ✅ | ✅ | **Verified（用户报告整链路通过）**：安装、真实重启、手机绑定和移动数据唤醒 |
 | Lenovo | Y1 / Newifi mini R6830 | lenovo-y1-mipsel-24kc | OpenWrt 22.03-SNAPSHOT / ramips/mt7620 | MT7620A / mipsel_24kc | `openwrt-mipsel` | Available | ✅ 仅 Y1 实验性持久服务；通用安装仍禁用 | ✅ 重启后服务显示运行；绑定未保持 | ✅ 临时连接；重启后旧绑定显示离线 | ✅ 临时运行实机成功 | **Experimental（持久绑定故障未解决）**：手机流量唤醒已通过；实机实验性安装和重启后服务运行已有证据，但旧设备跨重启离线、需重绑；稳定性、卸载回滚未通过 |
 
 ### Lenovo Y1 实机反馈与限制（更新至 2026-10-14）
@@ -78,6 +79,14 @@
 随后又实机执行了当前仓库正式 `platforms/openwrt/rollback.sh`：安装前 manifest 为 `had_install=no / had_init=no / previous_enabled=no`，rollback 返回 `ROLLBACK_OK`，项目 install/init/`S95/K10` 全部清除且 `last-rollback` 被保留。再次 reboot 后，项目 UU runtime 没有反弹，OpenClash 恢复 running，默认路由保持原上游，网易 API 连通正常。
 
 > `Install = ✅*`、`Reboot = ✅*`、`Remote WOL = ✅*` 都只对应当前 iStoreOS x86_64 样本。这个样本已满足 `Verified` 定义，但 Generic OpenWrt 仍必须逐台完成同等级实机证据，不能因为架构相同自动继承 Verified。
+
+### ARMv7l（openwrt-arm）
+
+2026-12-01 已通过网易官方 API 确认 `openwrt-arm` 通道（当时为 v14.14.4，归档 MD5 `27e00b4be53ef5079702911131253139`）。本项目对归档中的三个可执行文件做了格式复核：ELF32 小端 `EM_ARM` EABI5，无动态加载器或外部共享库依赖。
+
+中国移动 RAX3000QY（ImmortalWrt 21.02-SNAPSHOT r20123-e1ea5628d4，target `ipq50xx/arm`，`uname -m` 为 `armv7l`）已完成实机链路：预检自动选择 `openwrt-arm`，官方 v14.14.4 的 API/MD5/归档/ELF 校验通过，临时运行约 2 秒达到 `uuplugin + guardian + :16000 ESTABLISHED`，持久安装成功；用户报告真实重启后服务自动恢复、手机绑定保持，并完成移动数据远程唤醒。
+
+该结果只对应 RAX3000QY 这一样本，**不代表其它 armv7l / ipq50xx 路由器自动支持**。其它 armv7l 型号仍需逐台完成真实重启、UU 云连接、账号绑定与手机移动数据 Remote WOL 后才可升级状态。`armv6l` / `armv5tel` / `armel` / `armhf` / 泛化 `arm` 等其它 32 位 ARM 名称仍 fail closed。
 
 ## 新设备进入兼容矩阵的流程
 
