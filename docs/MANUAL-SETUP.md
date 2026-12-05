@@ -94,6 +94,8 @@ sh uu-helper.sh collect-info
 
 对于其它已经确认适配路径且具备真实设备验证条件的 OpenWrt 环境，可以按下述受控步骤执行：
 
+> **ARMv7（`uname -m` 为 `armv7l`）** 会使用官方 `openwrt-arm` 候选通道，无需手工指定 channel；但仍需按同样顺序完成预检、临时测试和手机移动数据实测。架构匹配不代表该型号已经通过验收。
+
 ```sh
 sh uu-helper.sh preflight && \
 sh uu-helper.sh stage auto && \

@@ -12,6 +12,11 @@ uu_openwrt_channel_for_arch() {
         x86_64|amd64)
             printf '%s\n' "openwrt-x86_64"
             ;;
+        armv7l|armv7)
+            # 32-bit little-endian ARM EABI5 only; armv6l/armv5tel and the
+            # ambiguous generic 'arm' name must fail closed.
+            printf '%s\n' "openwrt-arm"
+            ;;
         mipsel_24kc)
             # Explicit OpenWrt package architecture only; generic 'mips'
             # does not identify endianness or a compatible ABI.

@@ -32,6 +32,11 @@ if [ "$channel" = "openwrt-mipsel" ] && ! uu_elf_have_hex_reader; then
     exit 4
 fi
 
+if [ "$channel" = "openwrt-arm" ] && ! uu_elf_have_hex_reader; then
+    echo "ARM stage requires od or hexdump. No package downloaded or files changed." >&2
+    exit 4
+fi
+
 printf '%s\n' "UU official package staging"
 printf '%s\n' "==========================="
 printf 'channel: %s\n' "$channel"
@@ -98,6 +103,14 @@ if [ "$channel" = "openwrt-mipsel" ]; then
         exit 1
     fi
     printf '%s\n' "mips_elf_check: pass"
+fi
+
+if [ "$channel" = "openwrt-arm" ]; then
+    if ! uu_check_stage_armv7_elf "$stage_dir"; then
+        echo "ARM package ELF architecture/EABI check failed; staging refused." >&2
+        exit 1
+    fi
+    printf '%s\n' "arm_elf_check: pass"
 fi
 
 printf '%s\n' "staged_files:"

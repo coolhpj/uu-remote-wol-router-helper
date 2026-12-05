@@ -5,7 +5,7 @@ uu_wizard_mode() {
     case "$1:$2" in
         asuswrt:*) printf 'official\n' ;;
         openwrt:mipsel_24kc) printf 'experimental\n' ;;
-        openwrt:x86_64|openwrt:aarch64|openwrt:arm64) printf 'candidate\n' ;;
+        openwrt:x86_64|openwrt:aarch64|openwrt:arm64|openwrt:armv7l|openwrt:armv7) printf 'candidate\n' ;;
         xiaoqiang:aarch64|xiaoqiang:arm64) printf 'migration\n' ;;
         *) printf 'collect\n' ;;
     esac

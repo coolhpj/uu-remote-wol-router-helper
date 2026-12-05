@@ -8,6 +8,13 @@ dist/
 *.pcap
 *.pcapng
 
+# Downloaded official plugin archive (proprietary; never commit)
+uu.tar.gz
+
+# Python bytecode
+__pycache__/
+*.pyc
+
 # Logs / diagnostics that may contain environment details
 *.log
 reports/

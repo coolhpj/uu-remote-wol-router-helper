@@ -32,7 +32,7 @@ jobs:
         run: sh tests/run-all.sh
       - name: Verify platform boundary and deterministic archives
         run: python3 tests/test-platform-packages.py
-      - name: Build five platform source ZIPs
+      - name: Build platform source ZIPs
         run: python3 scripts/build-platform-packages.py --output dist
       - name: Verify release checksums
         working-directory: dist
