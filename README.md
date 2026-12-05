@@ -13,13 +13,15 @@
 
 ## 路由器版
 
-[下载路由器测试包 v0.1.0-beta.2](https://github.com/coolhpj/uu-remote-wol-router-helper/releases/tag/v0.1.0-beta.2) · [查看已测试的设备](docs/COMPATIBILITY.md) · [OpenWrt / iStoreOS 教程](docs/OPENWRT.md)
+[下载路由器测试包 v0.1.0-beta.3](https://github.com/coolhpj/uu-remote-wol-router-helper/releases/tag/v0.1.0-beta.3) · [查看本次升级说明](https://github.com/coolhpj/uu-remote-wol-router-helper/releases/tag/v0.1.0-beta.3) · [查看已测试的设备](docs/COMPATIBILITY.md) · [OpenWrt / iStoreOS 教程](docs/OPENWRT.md)
+
+**beta.3 新增：** OpenWrt ARMv7l（中国移动 RAX3000QY 实机验证）、ARM ELF 架构检查及相关自动测试；原五个平台安装包继续提供。Docker/NAS 仍为单独的实验方案，不包含在路由器 ZIP 内。
 
 | 安装包 | 适合设备 | 当前情况 |
 | --- | --- | --- |
 | `uu-helper-openwrt-x86_64.zip` | OpenWrt / iStoreOS x86_64 | 已验证一个 iStoreOS 实机样本 |
 | `uu-helper-openwrt-aarch64.zip` | OpenWrt ARM64 | 仍需逐型号测试 |
-| `uu-helper-openwrt-armv7l.zip` | OpenWrt ARMv7（32 位，`armv7l`） | 已有中国移动 RAX3000QY 实机样本；v0.1.0-beta.2 未附带，可源码构建或等下一版 |
+| `uu-helper-openwrt-armv7l.zip` | OpenWrt ARMv7（32 位，`armv7l`） | beta.3 已提供；RAX3000QY 已通过跨断电、免重新绑定的手机移动数据实测；其他型号待验证 |
 | `uu-helper-openwrt-mipsel-y1-beta.zip` | Lenovo Y1 / Newifi mini | 实验版；重启后旧绑定可能失效 |
 | `uu-helper-xiaoqiang-aarch64.zip` | 小米 / 红米固件 | 参考实测设备 Redmi AX6000 |
 | `uu-helper-asuswrt.zip` | 华硕 / 梅林 | 优先使用官方集成，本项目只提供检查辅助 |
